@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Maps Lead Extractor</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 320px;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8f9fa;
+      color: #202124;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #202124;
+      margin-bottom: 4px;
+    }
+    
+    .header p {
+      font-size: 12px;
+      color: #5f6368;
+    }
+    
+    .instructions {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .instructions h2 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #202124;
+    }
+    
+    .instruction-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: #5f6368;
+      line-height: 1.4;
+    }
+    
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: #4285F4;
+      color: white;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    
+    .columns-info {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .columns-info h2 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #202124;
+    }
+    
+    .columns-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    
+    .column-tag {
+      background: #e8f0fe;
+      color: #1a73e8;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    
+    .features {
+      background: linear-gradient(135deg, #4285F4 0%, #34A853 100%);
+      border-radius: 8px;
+      padding: 16px;
+      color: white;
+    }
+    
+    .features h2 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      opacity: 0.95;
+    }
+    
+    .feature-item:last-child {
+      margin-bottom: 0;
+    }
+    
+    .feature-icon {
+      font-size: 14px;
+    }
+    
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 11px;
+      color: #9aa0a6;
+    }
+    
+    .open-maps-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 16px;
+      background: #4285F4;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    
+    .open-maps-btn:hover {
+      background: #3367d6;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Maps Lead Extractor</h1>
+    <p>Export business data from Google Maps</p>
+  </div>
+  
+  <div class="instructions">
+    <h2>How to use</h2>
+    <div class="instruction-step">
+      <span class="step-number">1</span>
+      <span>Open Google Maps and search for businesses (restaurants, dentists, etc.)</span>
+    </div>
+    <div class="instruction-step">
+      <span class="step-number">2</span>
+      <span>Click the "Extract Leads" button in the bottom-right corner</span>
+    </div>
+    <div class="instruction-step">
+      <span class="step-number">3</span>
+      <span>Wait while the extension extracts data and downloads the CSV</span>
+    </div>
+  </div>
+  
+  <div class="columns-info">
+    <h2>CSV Columns</h2>
+    <div class="columns-list">
+      <span class="column-tag">Name</span>
+      <span class="column-tag">Description</span>
+      <span class="column-tag">Fulladdress</span>
+      <span class="column-tag">Street</span>
+      <span class="column-tag">Municipality</span>
+      <span class="column-tag">Categories</span>
+      <span class="column-tag">Time Zone</span>
+      <span class="column-tag">Amenities</span>
+      <span class="column-tag">Phone</span>
+      <span class="column-tag">Phones</span>
+      <span class="column-tag">Claimed</span>
+      <span class="column-tag">Review Count</span>
+      <span class="column-tag">Average Rating</span>
+      <span class="column-tag">Review URL</span>
+      <span class="column-tag">Google Maps URL</span>
+      <span class="column-tag">Latitude</span>
+      <span class="column-tag">Longitude</span>
+      <span class="column-tag">Website</span>
+      <span class="column-tag">Domain</span>
+      <span class="column-tag">Opening Hours</span>
+      <span class="column-tag">Featured Image</span>
+      <span class="column-tag">Cid</span>
+      <span class="column-tag">Fid</span>
+      <span class="column-tag">Place Id</span>
+    </div>
+  </div>
+  
+  <div class="features">
+    <h2>Features</h2>
+    <div class="feature-item">
+      <span class="feature-icon">✓</span>
+      <span>Auto-scroll to load more results</span>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">✓</span>
+      <span>Extracts 24+ data fields per business</span>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">✓</span>
+      <span>UTF-8 CSV with BOM for Excel</span>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">✓</span>
+      <span>Progress indicator during extraction</span>
+    </div>
+  </div>
+  
+  <button class="open-maps-btn" id="openMapsBtn">
+    Open Google Maps
+  </button>
+  
+  <div class="footer">
+    Version 1.0.0 • Manifest V3
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
