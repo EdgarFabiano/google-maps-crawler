@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Maps Leads Manager</title>
+  <link rel="stylesheet" href="leads.css">
+</head>
+<body>
+  <div class="header">
+    <h1>Google Maps Leads Manager</h1>
+  </div>
+  
+  <div class="upload-section">
+    <input type="file" id="csvFile" accept=".csv">
+    <label for="csvFile">Choose CSV file</label>
+  </div>
+  
+  <div class="main-container">
+    <div class="left-panel">
+      <div class="table-container">
+        <table id="leadsTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Website</th>
+              <th>Address</th>
+              <th>WhatsApp</th>
+            </tr>
+          </thead>
+          <tbody id="leadsBody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+    <div class="right-panel">
+      <div class="details-panel" id="detailsPanel">
+        <div class="empty-state">
+          <p>Select a lead to view details</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="leads.js"></script>
+</body>
+</html>
